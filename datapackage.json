@@ -1,0 +1,447 @@
+{
+  "name": "planets",
+  "title": "Planets of the Solar System: Size, Gravity, Day and Year",
+  "description": "A day on Mercury lasts 176 of ours, twice as long as its year. Size, mass, gravity, day, year, temperature, distance and moons for all eight planets, with the Moon and Pluto to compare.",
+  "keywords": [
+    "planets of the solar system",
+    "planets in order from the sun",
+    "size of the planets",
+    "gravity on other planets",
+    "length of day on each planet",
+    "how long is a year on each planet",
+    "distance of planets from the sun",
+    "planet temperatures",
+    "how many moons does each planet have"
+  ],
+  "licenses": [
+    {
+      "name": "other-pd",
+      "title": "Public domain (NASA)",
+      "path": "https://ssd.jpl.nasa.gov/faq.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NASA Goddard Space Flight Center, Planetary Fact Sheet",
+      "path": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "title": "NASA/JPL Solar System Dynamics, Planetary Satellite Discovery Circumstances (moon counts)",
+      "path": "https://ssd.jpl.nasa.gov/sats/discovery.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "maxLagDays": 1100,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "planets": {
+          "key": "name",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "planets",
+      "path": "data/planets.csv",
+      "title": "The eight planets, the Moon and Pluto",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "name"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Mercury to Neptune, plus the Moon and Pluto for comparison."
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "planet, moon or dwarf planet."
+          },
+          {
+            "name": "goes_round",
+            "type": "string",
+            "description": "What it orbits: the Sun, or Earth for the Moon."
+          },
+          {
+            "name": "diameter_km",
+            "type": "integer",
+            "description": "Width at the equator, kilometres."
+          },
+          {
+            "name": "mass_10_24_kg",
+            "type": "number",
+            "description": "Mass, in units of 10^24 kilograms (a million billion billion). Earth is about 6."
+          },
+          {
+            "name": "density_kg_m3",
+            "type": "integer",
+            "description": "Average density, kilograms per cubic metre. Water is 1,000."
+          },
+          {
+            "name": "gravity_m_s2",
+            "type": "number",
+            "description": "Gravity at the equator, metres per second squared. For the four giants, at the level in the atmosphere where the pressure is 1 bar."
+          },
+          {
+            "name": "escape_velocity_km_s",
+            "type": "number",
+            "description": "Speed needed to escape for good, kilometres per second."
+          },
+          {
+            "name": "distance_million_km",
+            "type": "number",
+            "description": "Average distance from the Sun, million kilometres. For the Moon, from Earth."
+          },
+          {
+            "name": "nearest_million_km",
+            "type": "number",
+            "description": "Closest it gets to the Sun (for the Moon, to Earth), million kilometres."
+          },
+          {
+            "name": "farthest_million_km",
+            "type": "number",
+            "description": "Farthest it gets from the Sun (for the Moon, from Earth), million kilometres."
+          },
+          {
+            "name": "year_earth_days",
+            "type": "number",
+            "description": "Time to go round once, in Earth days: round the Sun, or round Earth for the Moon."
+          },
+          {
+            "name": "day_hours",
+            "type": "number",
+            "description": "From one noon to the next, hours."
+          },
+          {
+            "name": "day_earth_days",
+            "type": "number",
+            "description": "From one noon to the next, in Earth days (hours divided by 24)."
+          },
+          {
+            "name": "spin_hours",
+            "type": "number",
+            "description": "Time to turn once, measured against the stars, hours."
+          },
+          {
+            "name": "spins_backwards",
+            "type": "string",
+            "description": "yes if it turns the opposite way to Earth."
+          },
+          {
+            "name": "axis_tilt_degrees",
+            "type": "number",
+            "description": "How far its axis leans, degrees. Over 90 means it is tipped past its side."
+          },
+          {
+            "name": "orbit_speed_km_s",
+            "type": "number",
+            "description": "Average speed along its orbit, kilometres per second."
+          },
+          {
+            "name": "orbit_tilt_degrees",
+            "type": "number",
+            "description": "Tilt of its orbit to Earth's, degrees."
+          },
+          {
+            "name": "orbit_eccentricity",
+            "type": "number",
+            "description": "How stretched its orbit is: 0 is a circle."
+          },
+          {
+            "name": "mean_temperature_c",
+            "type": "integer",
+            "description": "Average temperature, Celsius: over the whole surface, or at the 1 bar level for the four giants."
+          },
+          {
+            "name": "surface_pressure_bar",
+            "type": "number",
+            "description": "Air pressure at the surface, bar. Earth is 1. Blank for the four giants, where it is not known."
+          },
+          {
+            "name": "moons",
+            "type": "integer",
+            "description": "Known moons, from JPL's list."
+          },
+          {
+            "name": "rings",
+            "type": "string",
+            "description": "yes or no."
+          },
+          {
+            "name": "magnetic_field",
+            "type": "string",
+            "description": "yes if it has a magnetic field round the whole globe. Blank for Pluto: unknown."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "day",
+      "title": "A day on Mercury lasts 176 of ours, twice as long as its year",
+      "description": "Time from one noon to the next. On Mercury it takes 176 Earth days, and Mercury goes round the Sun in 88. Venus takes 117 days. All the other planets turn over in about a day or less, and Jupiter, the biggest, does it in under 10 hours.",
+      "resources": [
+        "planets"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rk"
+              }
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.day_hours)/24",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.v >= 2 ? format(datum.v, datum.v < 10 ? '.1f' : '.0f') + ' days' : format(datum.v*24, '.0f') + ' hours'",
+            "as": "lab"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "y": {
+                "field": "name",
+                "type": "nominal",
+                "sort": {
+                  "field": "rk",
+                  "op": "min",
+                  "order": "ascending"
+                },
+                "axis": {
+                  "title": "",
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelColor": "#111827"
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": null,
+                "scale": {
+                  "domain": [
+                    0,
+                    245
+                  ]
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.name == 'Mercury'",
+                  "value": "#111827"
+                },
+                "value": "#c9ced6"
+              },
+              "tooltip": [
+                {
+                  "field": "name",
+                  "type": "nominal",
+                  "title": "World"
+                },
+                {
+                  "field": "lab",
+                  "type": "nominal",
+                  "title": "Noon to noon"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 13,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "name",
+                "type": "nominal",
+                "sort": {
+                  "field": "rk",
+                  "op": "min",
+                  "order": "ascending"
+                },
+                "axis": {
+                  "title": "",
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelColor": "#111827"
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": null,
+                "scale": {
+                  "domain": [
+                    0,
+                    245
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "weight",
+      "title": "Someone who weighs 70 kg here would weigh 165 on Jupiter and 4 on Pluto",
+      "description": "What a bathroom scale would show for a person who weighs 70 kg on Earth. Saturn has 95 times Earth's mass, but it is so puffed up that they would weigh only 64 kg there, the same as on Venus. On the Moon they would weigh 11 kg. Giants: at the cloud level where air pressure is like ours.",
+      "resources": [
+        "planets"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rk"
+              }
+            ]
+          },
+          {
+            "calculate": "70*toNumber(datum.gravity_m_s2)/9.8",
+            "as": "v"
+          },
+          {
+            "calculate": "format(datum.v,'.0f') + ' kg'",
+            "as": "lab"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "y": {
+                "field": "name",
+                "type": "nominal",
+                "sort": {
+                  "field": "rk",
+                  "op": "min",
+                  "order": "ascending"
+                },
+                "axis": {
+                  "title": "",
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelColor": "#111827"
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": null,
+                "scale": {
+                  "domain": [
+                    0,
+                    220
+                  ]
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.name == 'Jupiter' || datum.name == 'Pluto'",
+                  "value": "#111827"
+                },
+                "value": "#c9ced6"
+              },
+              "tooltip": [
+                {
+                  "field": "name",
+                  "type": "nominal",
+                  "title": "World"
+                },
+                {
+                  "field": "lab",
+                  "type": "nominal",
+                  "title": "A 70 kg person would weigh"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 13,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "name",
+                "type": "nominal",
+                "sort": {
+                  "field": "rk",
+                  "op": "min",
+                  "order": "ascending"
+                },
+                "axis": {
+                  "title": "",
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelColor": "#111827"
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": null,
+                "scale": {
+                  "domain": [
+                    0,
+                    220
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
