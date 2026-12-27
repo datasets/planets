@@ -7,7 +7,7 @@ A day on Mercury lasts 176 of ours, twice as long as its year. This table puts a
 - **You would weigh less on Saturn than on Earth.** Saturn has 95 times our mass but is so puffed up that it is lighter than water for its size. A 70 kg person would weigh 64 kg at its cloud tops.
 - **Jupiter outweighs all the other planets put together,** two and a half times over.
 - **The hottest planet isn't the nearest to the Sun.** Venus averages 464°C, Mercury 167°C.
-- **The other seven planets, side by side, would just about fill the gap to the Moon:** 388,000 km of planets, and the Moon is 384,000 km away on average.
+- **Line up the other seven planets and they are almost exactly as long as the gap to the Moon:** 388,000 km of planets, 384,000 km on average. When the Moon is at its farthest, 406,000 km, they would all fit.
 - **Neptune's year is 164 of ours.** Nobody there would live to see a first birthday.
 - **Saturn has 293 known moons,** more than all the other planets together.
 
